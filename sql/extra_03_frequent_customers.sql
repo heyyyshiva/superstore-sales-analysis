@@ -1,6 +1,2 @@
--- E3: Customers with 5 or more unique orders
-SELECT Customer_Name, COUNT(DISTINCT Order_ID) AS unique_orders
-FROM superstore
-GROUP BY Customer_Name
-HAVING COUNT(DISTINCT Order_ID) >= 5
-ORDER BY unique_orders DESC;
+SELECT customer_name, COUNT(DISTINCT order_key) AS unique_orders
+FROM orders GROUP BY customer_name HAVING COUNT(DISTINCT order_key) >= 5 ORDER BY unique_orders DESC;

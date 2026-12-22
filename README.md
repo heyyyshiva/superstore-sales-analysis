@@ -30,7 +30,7 @@ Superstore dataset from Kaggle, saved as `data/raw/superstore.zip`. Unzip it to 
 
 ## 1. Excel analysis
 
-The workbook is `excel/Excel_Dashboard/superstore_dashboard.xlsx`.
+The workbook is `excel/Excel_Dashboard/super_store_dashboard.xlsx`.
 
 ### Pivot tables
 Built from the cleaned data with `Insert > PivotTable`. Each pivot uses one dimension in Rows and Sum of Sales and Sum of Profit in Values.
@@ -51,6 +51,11 @@ The dashboard sits on one sheet with:
 - **Four charts**: Sales and Profit by Month, by Region, by Category, and by Sub-Category
 
 ![Excel dashboard](excel/Excel_Dashboard_Screenshot/dashboard_screenshot.png)
+
+### Excel report
+The supporting report view summarizes the dashboard metrics and detailed pivot outputs.
+
+![Excel report](excel/Excel_Dashboard_Screenshot/Report.png)
 
 ---
 
@@ -107,7 +112,7 @@ sql/
 2. Open DB Browser for SQLite, run `sql/00_schema.sql` to create the `superstore` table.
 3. Import `superstore.csv` into the table (File > Import > Table from CSV, choose "existing table").
 4. Run any query from `sql/`.
-5. Open `excel/Excel_Dashboard/superstore_dashboard.xlsx` to see the pivots and dashboard.
+5. Open `excel/Excel_Dashboard/super_store_dashboard.xlsx` to see the pivots and dashboard.
 
 ## Project structure
 ```
@@ -115,8 +120,8 @@ superstore-sales-analysis/
   data/
     raw/                          superstore.zip
   excel/
-    Excel_Dashboard/              superstore_dashboard.xlsx
-    Excel_Dashboard_Screenshot/   Pivot_table.png, dashboard_screenshot.png
+    Excel_Dashboard/              super_store_dashboard.xlsx
+    Excel_Dashboard_Screenshot/   Pivot_table.png, dashboard_screenshot.png, Report.png
   sql/                            schema and 13 query files
   README.md
 ```

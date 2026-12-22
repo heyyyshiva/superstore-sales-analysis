@@ -1,7 +1,2 @@
--- Q7: Effect of discount on average profit
-SELECT Discount,
-       COUNT(*) AS orders,
-       ROUND(AVG(Profit), 2) AS avg_profit
-FROM superstore
-GROUP BY Discount
-ORDER BY Discount;
+SELECT discount, COUNT(*) AS order_lines, ROUND(AVG(profit),2) AS avg_profit
+FROM orders GROUP BY discount ORDER BY discount;

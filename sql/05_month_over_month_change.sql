@@ -1,13 +1,4 @@
--- Q5: Month-over-month % change using LAG()
-WITH monthly AS (
-    SELECT strftime('%Y-%m', Order_Date) AS month,
-           SUM(Sales) AS sales
-    FROM superstore
-    GROUP BY month
-)
-SELECT month,
-       ROUND(sales, 2) AS sales,
-       ROUND(LAG(sales) OVER (ORDER BY month), 2) AS prev_month_sales,
-       ROUND((sales - LAG(sales) OVER (ORDER BY month)) * 100.0
-             / LAG(sales) OVER (ORDER BY month), 2) AS pct_change
-FROM monthly;
+WITH m AS (SELECT strftime('%Y-%m', order_date) AS month, SUM(sales) AS sales FROM orders GROUP BY month)
+SELECT month, sales, LAG(sales) OVER (ORDER BY month) AS previous_sales,
+  ROUND(100.0 * (sales - LAG(sales) OVER (ORDER BY month)) / NULLIF(LAG(sales) OVER (ORDER BY month),0), 2) AS mom_pct
+FROM m ORDER BY month;

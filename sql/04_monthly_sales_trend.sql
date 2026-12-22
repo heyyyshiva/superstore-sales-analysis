@@ -1,6 +1,2 @@
--- Q4: Monthly sales trend
-SELECT strftime('%Y-%m', Order_Date) AS month,
-       ROUND(SUM(Sales), 2) AS sales
-FROM superstore
-GROUP BY month
-ORDER BY month;
+SELECT strftime('%Y-%m', order_date) AS month, SUM(sales) AS sales
+FROM orders GROUP BY month ORDER BY month;

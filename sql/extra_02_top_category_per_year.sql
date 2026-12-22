@@ -1,10 +1,3 @@
--- E2: Top category per year using ROW_NUMBER() and PARTITION BY
-WITH yearly AS (
-    SELECT Year, Category, SUM(Sales) AS sales,
-           ROW_NUMBER() OVER (PARTITION BY Year ORDER BY SUM(Sales) DESC) AS rn
-    FROM superstore
-    GROUP BY Year, Category
-)
-SELECT Year, Category, ROUND(sales, 2) AS sales
-FROM yearly
-WHERE rn = 1;
+WITH t AS (SELECT strftime('%Y', order_date) AS year, category, SUM(sales) AS sales FROM orders GROUP BY year, category),
+r AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY year ORDER BY sales DESC) AS rn FROM t)
+SELECT year, category, sales FROM r WHERE rn = 1 ORDER BY year;
