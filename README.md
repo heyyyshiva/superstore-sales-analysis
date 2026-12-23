@@ -74,12 +74,7 @@ sql/
   05_month_over_month_change.sql      Q5: month-over-month % change (LAG)
   06_top_customers.sql                Q6: top 10 customers (RANK)
   07_discount_vs_profit.sql           Q7: discount vs average profit
-  extra_01_region_profit_margin.sql   practice: profit margin by region
-  extra_02_top_category_per_year.sql  practice: top category per year (ROW_NUMBER, PARTITION BY)
-  extra_03_frequent_customers.sql     practice: customers with 5+ unique orders
-  extra_04_shipping_delay.sql         practice: shipping delay by ship mode (julianday)
-  extra_05_segment_share.sql          practice: share of sales by segment (window over aggregate)
-  extra_06_running_sales.sql          practice: running total of sales by date
+  8_region_profit_margin.sql   practice: profit margin by region
 ```
 
 ### SQL concepts covered
